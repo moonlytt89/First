@@ -1,21 +1,19 @@
 name: Hello DevOps
 
 on:
-    push:
-          branches: [ main ]
-            workflow_dispatch:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
-              jobs:
-                  greet:
-                        runs-on: ubuntu-latest
-                            steps:
-                                    - name: Check out repository code
-                                            uses: actions/checkout@v4
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
 
-                                                  - name: Print environment details
-                                                          run: |
-                                                                      echo "Hello from GitHub Actions!"
-                                                                                echo "Runner OS: $(uname -a)"
-                                                                                          echo "Current directory: $(pwd)"
-                                                                                                    ls -la
+      - name: Print environment details
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "Runner OS: $(uname -a)"
 
